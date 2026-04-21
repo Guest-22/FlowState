@@ -1,0 +1,124 @@
+:root {
+    --color-primary: #1a1a1a; 
+    --color-secondary: #f9f9f9; 
+    --color-highlight: #2d7fd7; 
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--color-highlight);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+/* Login container */
+.container-login {
+    background: var(--color-secondary);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    width: 350px; 
+    margin-top: 60px;
+}
+
+.container-login h2 {
+    text-align: center;
+    margin-bottom: 2.2rem;
+    color: var(--color-primary);
+}
+
+.container-login form label {
+    display: block;
+    margin-top: 1.2em;
+    color: var(--color-primary);
+}
+
+.container-login form input {
+    width: 94%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.container-login button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    background: var(--color-primary);
+    color: var(--color-secondary);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: .9rem;
+}
+.container-login button:hover {
+    background: #333333; 
+}
+
+.container-login p {
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* Signup container */
+.container-signup {
+    background: var(--color-secondary);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    width: 85%;
+    max-width: 600px;
+    margin: 40px auto 60px auto;
+}
+
+
+.container-signup form {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 15px;                    
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.container-signup h2 {
+    grid-column: span 2;
+    text-align: center;
+    margin-bottom: 3.2rem;
+    color: var(--color-primary);
+}
+
+.container-signup input,
+.container-signup select {
+    padding: 8px; 
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.container-signup button {
+    grid-column: span 2;
+    margin-top: 10px;
+    padding: .9rem;                
+    background: var(--color-primary);
+    color: var(--color-secondary);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.container-signup button:hover {
+    background: #333333;
+}
+
+.container-signup p {
+    grid-column: span 2;
+    text-align: center;
+    margin-top: 10px;
+}

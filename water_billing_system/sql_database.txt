@@ -1,0 +1,90 @@
+CREATE DATABASE water_billing_db;
+USE water_billing_db;
+
+CREATE TABLE tbl_user (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('Customer','Admin','Staff') DEFAULT 'Customer',
+    role_desc VARCHAR(100),
+    status ENUM('Pending','Approved','Rejected','Suspended') DEFAULT 'Pending',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE tbl_profile (
+    profile_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    first_name VARCHAR(50) NOT NULL,
+    middle_name VARCHAR(50),
+    last_name VARCHAR(50) NOT NULL,
+    sex ENUM('Male','Female') NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    contact_no VARCHAR(20),
+    address VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_profile_user FOREIGN KEY (user_id)
+        REFERENCES tbl_user(user_id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
+
+CREATE TABLE tbl_rate (
+    rate_id INT AUTO_INCREMENT PRIMARY KEY,
+    effective_date DATE NOT NULL,
+    rate_per_unit DECIMAL(8,2) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE tbl_reading (
+    reading_id INT AUTO_INCREMENT PRIMARY KEY,
+    profile_id INT NOT NULL,
+    reading_datetime DATETIME NOT NULL,
+    previous_reading DECIMAL(8,2) NOT NULL,
+    current_reading DECIMAL(8,2) NOT NULL,
+    units_consumed DECIMAL(8,2) NOT NULL,
+    recorded_by INT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_reading_profile FOREIGN KEY (profile_id)
+        REFERENCES tbl_profile(profile_id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    CONSTRAINT fk_reading_user FOREIGN KEY (recorded_by)
+        REFERENCES tbl_user(user_id)
+        ON UPDATE CASCADE
+        ON DELETE SET NULL
+);
+
+CREATE TABLE tbl_bill (
+    bill_id INT AUTO_INCREMENT PRIMARY KEY,
+    reading_id INT NOT NULL,
+    rate_id INT NOT NULL,
+    billing_datetime DATETIME NOT NULL,
+    due_date DATE NOT NULL,
+    amount_due DECIMAL(8,2) NOT NULL,
+    status ENUM('Paid','Unpaid','Overdue') DEFAULT 'Unpaid',
+    CONSTRAINT fk_bill_reading FOREIGN KEY (reading_id)
+        REFERENCES tbl_reading(reading_id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    CONSTRAINT fk_bill_rate FOREIGN KEY (rate_id)
+        REFERENCES tbl_rate(rate_id)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
+
+CREATE TABLE tbl_payment (
+    payment_id INT AUTO_INCREMENT PRIMARY KEY,
+    bill_id INT NOT NULL UNIQUE,
+    amount_paid DECIMAL(8,2) NOT NULL,
+    method ENUM('Cash') DEFAULT 'Cash',
+    payment_datetime DATETIME DEFAULT CURRENT_TIMESTAMP,
+    recorded_by INT,
+    CONSTRAINT fk_payment_bill FOREIGN KEY (bill_id)
+        REFERENCES tbl_bill(bill_id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    CONSTRAINT fk_payment_user FOREIGN KEY (recorded_by)
+        REFERENCES tbl_user(user_id)
+        ON UPDATE CASCADE
+        ON DELETE SET NULL
+);

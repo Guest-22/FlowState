@@ -1,0 +1,93 @@
+:root {
+    --color-primary: #1a1a1a;
+    --color-secondary: #f9f9f9;
+    --color-highlight: #2d7fd7;
+}
+
+/* Reset */
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--color-secondary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.header {
+    background: var(--color-highlight);
+    color: var(--color-secondary);
+    padding: 12px 20px;
+    font-size: 1em;
+    font-weight: bold;
+}
+
+/* Layout wrapper */
+.main-layout {
+    flex: 1;
+    display: flex;
+    min-height: calc(100vh - 60px);
+    /* ensures sidebar + content fill space between header and footer */
+}
+
+/* Sidebar */
+.sidebar {
+    width: 200px;
+    background: var(--color-primary);
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Sidebar nav links */
+.sidebar ul {
+    list-style: none;
+    flex: 1;
+}
+
+.sidebar ul li {
+    margin: 8px 0;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 8px 12px;
+    color: var(--color-secondary);
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.sidebar ul li a.active,
+.sidebar ul li a:hover {
+    background: var(--color-highlight);
+    color: var(--color-secondary);
+    font-weight: bold;
+}
+
+/* Content */
+.content {
+    flex: 1;
+    padding: 20px;
+    background: var(--color-secondary);
+    overflow-y: auto;
+}
+
+/* Footer */
+.footer {
+    background: var(--color-primary);
+    color: var(--color-secondary);
+    text-align: center;
+    padding: 8px;
+    font-size: 0.9em;
+    margin-top: auto;
+}
